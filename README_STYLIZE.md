@@ -86,15 +86,7 @@ data/
 
 ## 5. 生成字形
 
-在仓库根目录执行，例如生成“墨有引力”：
-
-```bash
-python stylize.py "墨有引力" \
-  --lora models/lora-fzbwksjw-800.pth \
-  --base_checkpoint models/zi2zi-JiT-B-16.pth
-```
-
-使用兰亭集序风格时，改为指定对应的 LoRA：
+在仓库根目录执行，例如生成“永和九年”：
 
 ```bash
 python stylize.py "永和九年" \
@@ -105,8 +97,8 @@ python stylize.py "永和九年" \
 也可以生成一个字符：
 
 ```bash
-python stylize.py "事" \
-  --lora models/lora-fzbwksjw-800.pth \
+python stylize.py "天" \
+  --lora models/lora-lantingjixu.pth \
   --base_checkpoint models/zi2zi-JiT-B-16.pth
 ```
 
@@ -115,8 +107,8 @@ python stylize.py "事" \
 可选地指定字体和输出目录：
 
 ```bash
-python stylize.py "墨有引力" \
-  --lora models/lora-fzbwksjw-800.pth \
+python stylize.py "永和九年" \
+  --lora models/lora-lantingjixu.pth \
   --base_checkpoint models/zi2zi-JiT-B-16.pth \
   --source-font /path/to/source-font.ttf \
   --target-font /path/to/style-reference-font.ttf \
@@ -129,7 +121,7 @@ python stylize.py "墨有引力" \
 
 - `input.npz`：本次生成使用的输入数据。
 - `ab2-steps20-cfg2.6-interval0.0-1.0-imageN-res256/generated/`：模型直接生成的原始单字图片；`N` 是实际进入生成流程的不同字符数。
-- `chars/`：脚本整理后的逐字图片，文件名带输入顺序和字符，例如 `000_墨.png`。
+- `chars/`：脚本整理后的逐字图片，文件名带输入顺序和字符，例如 `000_永.png`。
 
 每次运行可能复用 `chars/` 和 `input.npz` 这些默认路径。若要保留不同运行的结果，建议每次用不同的 `--output_dir`，例如 `run/stylized_lanting/`。
 

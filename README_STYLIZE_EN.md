@@ -77,15 +77,7 @@ The HKU record describes a 324-character, 28-column version and provides transcr
 
 ## 5. Generate glyph images
 
-Run from the repository root. For example, to generate “墨有引力”:
-
-```bash
-python stylize.py "墨有引力" \
-  --lora models/lora-fzbwksjw-800.pth \
-  --base_checkpoint models/zi2zi-JiT-B-16.pth
-```
-
-To use the Lanting Xu style, select its LoRA file instead:
+Run from the repository root. For example, to generate “永和九年”:
 
 ```bash
 python stylize.py "永和九年" \
@@ -96,8 +88,8 @@ python stylize.py "永和九年" \
 For one character:
 
 ```bash
-python stylize.py "事" \
-  --lora models/lora-fzbwksjw-800.pth \
+python stylize.py "天" \
+  --lora models/lora-lantingjixu.pth \
   --base_checkpoint models/zi2zi-JiT-B-16.pth
 ```
 
@@ -106,8 +98,8 @@ python stylize.py "事" \
 To use different font paths and an isolated output directory:
 
 ```bash
-python stylize.py "墨有引力" \
-  --lora models/lora-fzbwksjw-800.pth \
+python stylize.py "永和九年" \
+  --lora models/lora-lantingjixu.pth \
   --base_checkpoint models/zi2zi-JiT-B-16.pth \
   --source-font /path/to/source-font.ttf \
   --target-font /path/to/style-reference-font.ttf \
@@ -120,7 +112,7 @@ The default output root is `run/stylized/`:
 
 - `input.npz`: inputs prepared for this run.
 - `ab2-steps20-cfg2.6-interval0.0-1.0-imageN-res256/generated/`: raw generated glyph images. `N` is the number of distinct characters sent to generation.
-- `chars/`: per-character copies named with input order and character, such as `000_墨.png`.
+- `chars/`: per-character copies named with input order and character, such as `000_永.png`.
 
 Use a different `--output_dir` for each run if you want to preserve results separately. If the log says `Warning: no generated image for ...`, check whether the character was skipped, whether an image exists in the raw `generated/` directory, and whether its Unicode filename matches.
 

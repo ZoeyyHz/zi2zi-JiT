@@ -37,12 +37,13 @@ Create the model directory:
 mkdir -p models
 ```
 
-Download both files and place them under `models/`:
+Download the base checkpoint and the LoRA you want to use, then place the files under `models/`:
 
 | File | Purpose | Download |
 |---|---|---|
-| `lora-fzbwksjw-800.pth` | Fine-tuned LoRA weights for the target font | [Google Drive](https://drive.google.com/file/d/1L-gaWDQHajpYRZ-2KyCIEoVZZO-Td-3s/view?usp=sharing) |
-| `zi2zi-JiT-B-16.pth` | Base JiT-B/16 checkpoint required by this LoRA | [Google Drive](https://drive.google.com/file/d/1chRW0YpKJ5Kh_5PFv1FMGehIpVixWO78/view?usp=drive_link) |
+| `lora-fzbwksjw-800.pth` | FZBWKS (FounderType Beiwei Kaishu) style LoRA | [Google Drive](https://drive.google.com/file/d/16JZjZXwuaB5IIDxc5MaJOlYTvsujtG9x/view?usp=sharing) |
+| `lora-lantingjixu.pth` | Wang Xizhi’s Lanting Xu calligraphy style LoRA | [Google Drive](https://drive.google.com/file/d/1L-gaWDQHajpYRZ-2KyCIEoVZZO-Td-3s/view?usp=sharing) |
+| `zi2zi-JiT-B-16.pth` | Compatible JiT-B/16 base checkpoint | [Google Drive](https://drive.google.com/file/d/1chRW0YpKJ5Kh_5PFv1FMGehIpVixWO78/view?usp=drive_link) |
 
 Expected layout:
 
@@ -50,10 +51,11 @@ Expected layout:
 zi2zi-JiT/
 └── models/
     ├── lora-fzbwksjw-800.pth
+    ├── lora-lantingjixu.pth
     └── zi2zi-JiT-B-16.pth
 ```
 
-A LoRA must be loaded with the compatible base checkpoint and model architecture it was trained against. Do not substitute another base model. Before publishing, provide SHA-256 checksums and confirm that the model licenses permit the intended sharing.
+Choose the LoRA that matches the style you want. Both LoRAs must be used with a compatible JiT-B/16 base checkpoint and model architecture. Do not substitute an incompatible base model. The publisher should provide SHA-256 checksums and confirm that the model licenses permit the intended sharing.
 
 ## 4. Provide the font files
 
@@ -80,6 +82,14 @@ Run from the repository root. For example, to generate “墨有引力”:
 ```bash
 python stylize.py "墨有引力" \
   --lora models/lora-fzbwksjw-800.pth \
+  --base_checkpoint models/zi2zi-JiT-B-16.pth
+```
+
+To use the Lanting Xu style, select its LoRA file instead:
+
+```bash
+python stylize.py "永和九年" \
+  --lora models/lora-lantingjixu.pth \
   --base_checkpoint models/zi2zi-JiT-B-16.pth
 ```
 

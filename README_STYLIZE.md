@@ -45,8 +45,9 @@ mkdir -p models
 
 | 文件 | 用途 | 下载 |
 |---|---|---|
-| `lora-fzbwksjw-800.pth` | 针对目标字体微调的 LoRA 权重 | [Google Drive](https://drive.google.com/file/d/1L-gaWDQHajpYRZ-2KyCIEoVZZO-Td-3s/view?usp=sharing) |
-| `zi2zi-JiT-B-16.pth` | LoRA 配套的 JiT-B/16 底座模型 | [Google Drive](https://drive.google.com/file/d/1chRW0YpKJ5Kh_5PFv1FMGehIpVixWO78/view?usp=drive_link) |
+| `lora-fzbwksjw-800.pth` | 方正北魏楷书风格 LoRA | [Google Drive](https://drive.google.com/file/d/16JZjZXwuaB5IIDxc5MaJOlYTvsujtG9x/view?usp=sharing) |
+| `lora-lantingjixu.pth` | 王羲之《兰亭集序》风格 LoRA | [Google Drive](https://drive.google.com/file/d/1L-gaWDQHajpYRZ-2KyCIEoVZZO-Td-3s/view?usp=sharing) |
+| `zi2zi-JiT-B-16.pth` | 配套的 JiT-B/16 底座模型 | [Google Drive](https://drive.google.com/file/d/1chRW0YpKJ5Kh_5PFv1FMGehIpVixWO78/view?usp=drive_link) |
 
 下载完成后，目录应类似：
 
@@ -54,12 +55,13 @@ mkdir -p models
 zi2zi-JiT/
 ├── models/
 │   ├── lora-fzbwksjw-800.pth
+│   ├── lora-lantingjixu.pth
 │   └── zi2zi-JiT-B-16.pth
 ├── stylize.py
 └── ...
 ```
 
-LoRA 必须与训练时使用的底座模型及模型结构匹配。不要把其他底座与该 LoRA 混用。首次发布时建议为两个文件提供 SHA-256 校验值，并说明权重许可及再分发条件。
+选择一种风格时，在 `--lora` 参数中使用对应的 LoRA 文件；两个 LoRA 均需与兼容的 JiT-B/16 底座模型配套。不要把 LoRA 与不匹配的底座或模型结构混用。发布者应提供各权重的 SHA-256 校验值，并说明权重许可及再分发条件。
 
 ## 4. 准备字体文件
 
@@ -89,6 +91,14 @@ data/
 ```bash
 python stylize.py "墨有引力" \
   --lora models/lora-fzbwksjw-800.pth \
+  --base_checkpoint models/zi2zi-JiT-B-16.pth
+```
+
+使用兰亭集序风格时，改为指定对应的 LoRA：
+
+```bash
+python stylize.py "永和九年" \
+  --lora models/lora-lantingjixu.pth \
   --base_checkpoint models/zi2zi-JiT-B-16.pth
 ```
 

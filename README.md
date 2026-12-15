@@ -5,12 +5,23 @@
 <h2 align="center">zi2zi-JiT: Font Synthesis with Pixel Space Diffusion Transformers</h2>
 
 <p align="center">
-  <a href="README_zh.md">中文版</a>
+  <a href="README_zh.md">中文版</a> · <a href="README_STYLIZE_EN.md">Stylized font generation</a> · <a href="README_STYLIZE.md">字体生成指南</a>
 </p>
 
 <p align="center">
   <img src="assets/showcase.png" width="80%">
 </p>
+
+## Run the pretrained font stylizer
+
+Generate stylized glyph images with the released LoRA and its matching JiT-B/16 base checkpoint. No retraining is needed.
+
+- **English:** [Step-by-step generation guide](README_STYLIZE_EN.md)
+- **中文：**[字体生成逐步指南](README_STYLIZE.md)
+
+The personal generation entry point `stylize.py` is included in this fork.
+
+The upstream project was not originally designed for Apple Silicon/MPS workflows. This fork includes AI-assisted changes to support MPS acceleration in the adapted training path. If you only want to generate glyph images, you do not need to train: download the released LoRA and its matching base checkpoint, then follow the generation guide.
 
 ## Overview
 

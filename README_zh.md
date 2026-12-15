@@ -4,6 +4,11 @@
 
 <h2 align="center">zi2zi-JiT：基于像素空间扩散 Transformer 的字体合成</h2>
 
+> 文档导航： [项目主页 / English](README.md) · [项目中文说明](README_zh.md) · [中文生成指南](README_STYLIZE.md) · [English generation guide](README_STYLIZE_EN.md)
+
+> **Mac/MPS 说明：**上游项目原本并非面向 Apple Silicon/MPS 工作流编写。本 fork 通过 AI 辅助修改，适配了训练流程中的 MPS 加速。若你只需要生成字形，无需训练，下载已训练的 LoRA 和配套底座模型后按生成指南操作即可。具体设备支持仍取决于所用脚本与环境。
+
+
 <p align="center">
   <img src="assets/showcase.png" width="80%">
 </p>
